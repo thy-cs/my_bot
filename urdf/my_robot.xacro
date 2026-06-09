@@ -4,5 +4,5 @@
        name="my_bot">
 
   <xacro:include filename="$(find my_bot)/urdf/robot_core.xacro"/>
-
+  <xacro:include filename="$(find my_bot)/urdf/gazebo_control.xacro"/>
 </robot>

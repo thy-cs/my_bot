@@ -1,0 +1,35 @@
+<launch>
+
+  <!-- Use simulation time -->
+  <param name="use_sim_time" value="true"/>
+
+  <!-- Load robot description -->
+  <param name="robot_description"
+         command="$(find xacro)/xacro $(find my_bot)/urdf/my_robot.xacro"/>
+
+  <!-- Publish TF -->
+  <node pkg="robot_state_publisher"
+        type="robot_state_publisher"
+        name="robot_state_publisher"/>
+
+  <!-- Publish wheel joint states -->
+  <node pkg="joint_state_publisher_gui"
+        type="joint_state_publisher_gui"
+        name="joint_state_publisher_gui"/>
+
+  <!-- Start Gazebo -->
+    <arg name="world"
+         default="$(find my_bot)/worlds/lab.world"/>
+
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(arg world)"/>
+        <arg name="use_sim_time" value="true"/>
+    </include>
+
+  <!-- Spawn robot -->
+  <node pkg="gazebo_ros"
+        type="spawn_model"
+        name="spawn_my_bot"
+        args="-urdf -param robot_description -model my_bot"/>
+
+</launch>
